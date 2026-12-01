@@ -62,6 +62,17 @@ class HitungTests(unittest.TestCase):
                 main()
         self.assertIn("2 + 3 = 5", keluaran.getvalue())
 
+    def test_riwayat_menyimpan_beberapa_perhitungan_berurutan(self):
+        keluaran = StringIO()
+        masukan = ["1", "2", "3", "4", "8", "2", "5", "0"]
+        with patch("builtins.input", side_effect=masukan):
+            with redirect_stdout(keluaran):
+                main()
+        teks = keluaran.getvalue()
+        self.assertIn("2 + 3 = 5", teks)
+        self.assertIn("8 / 2 = 4", teks)
+        self.assertLess(teks.index("2 + 3 = 5"), teks.index("8 / 2 = 4"))
+
     def test_riwayat_tidak_menyimpan_perhitungan_gagal(self):
         keluaran = StringIO()
         with patch("builtins.input", side_effect=["4", "10", "0", "5", "0"]):

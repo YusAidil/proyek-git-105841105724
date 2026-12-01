@@ -11,8 +11,9 @@ Pastikan Python 3 tersedia, lalu jalankan:
 python kalkulator.py
 ```
 
-Kalkulator akan menyediakan menu operasi aritmetika, validasi input, dan
-riwayat perhitungan.
+Kalkulator menyediakan operasi aritmetika, validasi input, dan riwayat
+perhitungan selama program berjalan. Riwayat mencatat perhitungan yang berhasil
+dan hanya tersimpan selama sesi aktif.
 
 ## Identitas
 

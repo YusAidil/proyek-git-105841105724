@@ -1,3 +1,6 @@
+SIMBOL_OPERASI = {"1": "+", "2": "-", "3": "*", "4": "/"}
+
+
 def baca_angka(prompt):
     try:
         return float(input(prompt).strip())
@@ -20,6 +23,8 @@ def hitung(pilihan, angka_pertama, angka_kedua):
 
 
 def main():
+    riwayat = []
+
     while True:
         print("\nKalkulator Interaktif")
         print("1. Tambah")
@@ -37,6 +42,15 @@ def main():
             print("Pilihan tidak valid.")
             continue
 
+        if pilihan == "5":
+            if not riwayat:
+                print("Belum ada riwayat perhitungan.")
+            else:
+                print("Riwayat perhitungan:")
+                for perhitungan in riwayat:
+                    print(perhitungan)
+            continue
+
         if pilihan in {"1", "2", "3", "4"}:
             try:
                 angka_pertama = baca_angka("Masukkan angka pertama: ")
@@ -45,9 +59,11 @@ def main():
             except ValueError as exc:
                 print(f"Input tidak valid: {exc}")
                 continue
+            riwayat.append(
+                f"{angka_pertama:g} {SIMBOL_OPERASI[pilihan]} "
+                f"{angka_kedua:g} = {hasil:g}"
+            )
             print(f"Hasil: {hasil:g}")
-        else:
-            print("Fitur ini akan tersedia setelah implementasi operasinya.")
 
 
 if __name__ == "__main__":

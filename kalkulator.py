@@ -1,3 +1,4 @@
+VERSION = "1.0.0"
 SIMBOL_OPERASI = {"1": "+", "2": "-", "3": "*", "4": "/"}
 
 
@@ -26,7 +27,7 @@ def main():
     riwayat = []
 
     while True:
-        print("\nKalkulator Interaktif")
+        print(f"\nKalkulator Interaktif v{VERSION}")
         print("1. Tambah")
         print("2. Kurang")
         print("3. Kali")

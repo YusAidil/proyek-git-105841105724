@@ -19,6 +19,9 @@ class HitungTests(unittest.TestCase):
     def test_bagi(self):
         self.assertEqual(hitung("4", 8, 2), 4)
 
+    def test_bagi_hasil_pecahan(self):
+        self.assertAlmostEqual(hitung("4", 5, 2), 2.5)
+
     def test_operasi_tidak_dikenal(self):
         with self.assertRaises(ValueError):
             hitung("x", 2, 3)

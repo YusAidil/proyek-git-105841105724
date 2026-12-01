@@ -1,3 +1,6 @@
+VERSION = "1.0.0"
+
+
 def baca_angka(prompt):
     try:
         return float(input(prompt).strip())
@@ -21,7 +24,7 @@ def hitung(pilihan, angka_pertama, angka_kedua):
 
 def main():
     while True:
-        print("\nKalkulator Interaktif")
+        print(f"\nKalkulator Interaktif v{VERSION}")
         print("1. Tambah")
         print("2. Kurang")
         print("3. Kali")

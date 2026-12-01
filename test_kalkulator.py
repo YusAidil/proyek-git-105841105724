@@ -37,6 +37,13 @@ class HitungTests(unittest.TestCase):
         self.assertIn("Input tidak valid: Masukkan angka yang valid.", keluaran.getvalue())
         self.assertIn("Sampai jumpa!", keluaran.getvalue())
 
+    def test_menu_menampilkan_versi_aplikasi(self):
+        keluaran = StringIO()
+        with patch("builtins.input", side_effect=["0"]):
+            with redirect_stdout(keluaran):
+                main()
+        self.assertIn("Kalkulator Interaktif v1.0.0", keluaran.getvalue())
+
     def test_pembagian_nol_di_cli_tidak_menghentikan_program(self):
         keluaran = StringIO()
         with patch("builtins.input", side_effect=["4", "10", "0", "0"]):

@@ -13,6 +13,12 @@ class HitungTests(unittest.TestCase):
     def test_kurang(self):
         self.assertEqual(hitung("2", 7, 4), 3)
 
+    def test_kali(self):
+        self.assertEqual(hitung("3", 6, 7), 42)
+
+    def test_bagi(self):
+        self.assertEqual(hitung("4", 8, 2), 4)
+
     def test_operasi_tidak_dikenal(self):
         with self.assertRaises(ValueError):
             hitung("x", 2, 3)

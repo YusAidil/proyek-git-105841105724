@@ -1,3 +1,11 @@
+def hitung(pilihan, angka_pertama, angka_kedua):
+    if pilihan == "1":
+        return angka_pertama + angka_kedua
+    if pilihan == "2":
+        return angka_pertama - angka_kedua
+    raise ValueError("Operasi belum didukung.")
+
+
 def main():
     while True:
         print("\nKalkulator Interaktif")
@@ -16,7 +24,13 @@ def main():
             print("Pilihan tidak valid.")
             continue
 
-        print("Fitur ini akan tersedia setelah implementasi operasinya.")
+        if pilihan in {"1", "2"}:
+            angka_pertama = float(input("Masukkan angka pertama: "))
+            angka_kedua = float(input("Masukkan angka kedua: "))
+            hasil = hitung(pilihan, angka_pertama, angka_kedua)
+            print(f"Hasil: {hasil:g}")
+        else:
+            print("Fitur ini akan tersedia setelah implementasi operasinya.")
 
 
 if __name__ == "__main__":

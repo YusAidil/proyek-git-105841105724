@@ -1,0 +1,22 @@
+import unittest
+
+from kalkulator import hitung
+
+
+class HitungTests(unittest.TestCase):
+    def test_tambah(self):
+        self.assertEqual(hitung("1", 2, 3), 5)
+
+    def test_tambah_desimal(self):
+        self.assertAlmostEqual(hitung("1", 1.25, 2.5), 3.75)
+
+    def test_kurang(self):
+        self.assertEqual(hitung("2", 7, 4), 3)
+
+    def test_operasi_tidak_dikenal(self):
+        with self.assertRaises(ValueError):
+            hitung("x", 2, 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

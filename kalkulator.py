@@ -3,6 +3,10 @@ def hitung(pilihan, angka_pertama, angka_kedua):
         return angka_pertama + angka_kedua
     if pilihan == "2":
         return angka_pertama - angka_kedua
+    if pilihan == "3":
+        return angka_pertama * angka_kedua
+    if pilihan == "4":
+        return angka_pertama / angka_kedua
     raise ValueError("Operasi belum didukung.")
 
 
@@ -24,7 +28,7 @@ def main():
             print("Pilihan tidak valid.")
             continue
 
-        if pilihan in {"1", "2"}:
+        if pilihan in {"1", "2", "3", "4"}:
             angka_pertama = float(input("Masukkan angka pertama: "))
             angka_kedua = float(input("Masukkan angka kedua: "))
             hasil = hitung(pilihan, angka_pertama, angka_kedua)

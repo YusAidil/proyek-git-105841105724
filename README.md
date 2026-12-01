@@ -15,7 +15,8 @@ python kalkulator.py
 ```
 
 Pilih operasi dari menu dan ikuti petunjuk untuk memasukkan angka. Riwayat
-perhitungan hanya tersimpan selama aplikasi berjalan.
+perhitungan yang berhasil ditampilkan sesuai urutan dan hanya tersimpan selama
+aplikasi berjalan.
 
 ## Pengujian
 

@@ -6,4 +6,5 @@
 
 - Menu kalkulator interaktif dengan operasi tambah, kurang, kali, dan bagi.
 - Validasi input angka dan penanganan pembagian dengan nol.
+- Riwayat perhitungan berhasil selama sesi aplikasi.
 - Dokumentasi penggunaan serta penanda versi aplikasi.

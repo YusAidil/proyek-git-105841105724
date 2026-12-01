@@ -37,6 +37,17 @@ class HitungTests(unittest.TestCase):
         self.assertIn("Input tidak valid: Masukkan angka yang valid.", keluaran.getvalue())
         self.assertIn("Sampai jumpa!", keluaran.getvalue())
 
+    def test_pembagian_nol_di_cli_tidak_menghentikan_program(self):
+        keluaran = StringIO()
+        with patch("builtins.input", side_effect=["4", "10", "0", "0"]):
+            with redirect_stdout(keluaran):
+                main()
+        self.assertIn(
+            "Input tidak valid: Pembagian dengan nol tidak diizinkan.",
+            keluaran.getvalue(),
+        )
+        self.assertIn("Sampai jumpa!", keluaran.getvalue())
+
     def test_operasi_tidak_dikenal(self):
         with self.assertRaises(ValueError):
             hitung("x", 2, 3)

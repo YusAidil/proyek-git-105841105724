@@ -48,6 +48,27 @@ class HitungTests(unittest.TestCase):
         )
         self.assertIn("Sampai jumpa!", keluaran.getvalue())
 
+    def test_riwayat_kosong_menampilkan_pesan(self):
+        keluaran = StringIO()
+        with patch("builtins.input", side_effect=["5", "0"]):
+            with redirect_stdout(keluaran):
+                main()
+        self.assertIn("Belum ada riwayat perhitungan.", keluaran.getvalue())
+
+    def test_riwayat_menyimpan_perhitungan_berhasil(self):
+        keluaran = StringIO()
+        with patch("builtins.input", side_effect=["1", "2", "3", "5", "0"]):
+            with redirect_stdout(keluaran):
+                main()
+        self.assertIn("2 + 3 = 5", keluaran.getvalue())
+
+    def test_riwayat_tidak_menyimpan_perhitungan_gagal(self):
+        keluaran = StringIO()
+        with patch("builtins.input", side_effect=["4", "10", "0", "5", "0"]):
+            with redirect_stdout(keluaran):
+                main()
+        self.assertIn("Belum ada riwayat perhitungan.", keluaran.getvalue())
+
     def test_operasi_tidak_dikenal(self):
         with self.assertRaises(ValueError):
             hitung("x", 2, 3)
